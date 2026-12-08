@@ -272,6 +272,7 @@ SecureBallot-System/
 
 **GitHub:** [Varsha Kalyadapuu](https://github.com/varsha-kalyadapuu)
 
+---
 
 
 ### 🗳️ SecureBallot
