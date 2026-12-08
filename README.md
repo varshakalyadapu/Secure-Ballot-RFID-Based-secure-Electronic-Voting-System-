@@ -32,7 +32,6 @@ Built using the NXP LPC2148 ARM7TDMI-S microcontroller, the system integrates RF
 
 The system provides separate interfaces for Election Officers and Voters, supporting voter registration, authentication, election management, duplicate voting prevention, and vote counting.
 
-> 💡 **Project Note:** SecureBallot is an academic embedded-systems prototype developed to demonstrate microcontroller interfacing, communication protocols, authentication, and non-volatile memory management. It is not a certified election system.
 
 ---
 
@@ -273,9 +272,6 @@ SecureBallot-System/
 
 **GitHub:** [Varsha Kalyadapuu](https://github.com/varsha-kalyadapuu)
 
----
-
-<div align="center">
 
 ### 🗳️ SecureBallot
 
