@@ -1,67 +1,201 @@
-# 🗳️ Secure Ballot: RFID-Based Secure Electronic Voting System
+# 🗳️ SecureBallot: RFID-Based Secure Electronic Voting System
 
-## 📌 Project Overview
+<div align="center">
 
-The **RFID-Based Secure Electronic Voting System (SecureBallot)** is an embedded system designed to provide a secure, reliable, and user-friendly electronic voting process.
+### An Embedded Voting System Prototype Engineered with ARM7 LPC2148 and Embedded C
 
-The system uses RFID technology to identify voters, password-based authentication to verify their identity, and external EEPROM memory to store voter information and election results.
+<br>
 
-It is developed using the **NXP LPC2148 ARM7 microcontroller** and **Embedded C programming**.
+<img src="https://img.shields.io/badge/PROJECT-SECURE%20BALLOT-007BFF?style=for-the-badge&labelColor=555555" />
+
+<img src="https://img.shields.io/badge/PLATFORM-LPC2148%20ARM7-0099CC?style=for-the-badge&labelColor=555555" />
+
+<img src="https://img.shields.io/badge/PROTOCOL-I2C%20%7C%20UART-EF3340?style=for-the-badge&labelColor=555555" />
+
+<img src="https://img.shields.io/badge/LANGUAGE-EMBEDDED%20C-00CC33?style=for-the-badge&labelColor=555555" />
+
+<img src="https://img.shields.io/badge/IDE-KEIL%20µVISION-F47721?style=for-the-badge&labelColor=555555" />
+
+<img src="https://img.shields.io/badge/MEMORY-AT24C256%20EEPROM-8A2BE2?style=for-the-badge&labelColor=555555" />
+
+<img src="https://img.shields.io/badge/STATUS-COMPLETE-00CC33?style=for-the-badge&labelColor=555555" />
+
+</div>
 
 ---
 
-## 📁 Project Directory Structure
+## 📌 Project Information
+
+| Details | Information |
+| :--- | :--- |
+| 🗳️ Project Name | SecureBallot: RFID-Based Secure Electronic Voting System |
+| ⚙️ Microcontroller | NXP LPC2148 ARM7TDMI-S |
+| 💻 Programming Language | Embedded C |
+| 🔗 Communication Protocols | UART and I2C |
+| 💾 External Memory | AT24C256 EEPROM |
+| 📺 Display | 20x4 LCD |
+| ⌨️ Input Device | 4x4 Matrix Keypad |
+| 📡 RFID Module | EM-18 |
+| 🛠️ IDE | Keil µVision |
+
+---
+
+## 📌 Overview
+
+SecureBallot is a real-time embedded application engineered to secure, automate, and streamline electoral operations.
+
+Built on the NXP LPC2148 ARM7TDMI-S microcontroller, it integrates RFID card authentication, matrix keypad password protection, I²C external EEPROM storage, an RTC clock, and an LCD dashboard interface to manage everything from voter registration to vote tallying and tie detection.
+
+The system enforces separate interfaces for Election Officers (administrative mode) and Voters (polling mode), ensuring one-vote-per-voter enforcement backed by non-volatile storage.
+
+> 💡 **Disclaimer:** SecureBallot is an academic embedded-systems prototype designed to demonstrate multi-peripheral interfacing, state machines, and non-volatile data management. Real elections require independent security assessments, tamper resistance, and formal regulatory compliance.
+
+---
+
+## ✨ Features
+
+### 👮 Officer Interface (Administrative Mode)
+
+- 🔐 **Dual-Factor Authentication:** Verified via Officer RFID card and a 4-digit security password.
+- 👥 **Voter Management:** Add new voter records, remove existing voters, or reactivate previously deactivated voters.
+- ⏱️ **Election Schedule Control:** Set election start and stop times using the internal RTC.
+- 📊 **Result Tallying & Tie Detection:** Computes candidate vote counts and detects ties among leading candidates.
+- 🧹 **System Reset:** Clear cast votes and reset voter status flags for a new election cycle.
+- 🔑 **Credential Management:** Change administrative officer password stored in persistent EEPROM.
+
+### 🗳️ Voter Interface (Polling Mode)
+
+- 🪪 **RFID Identification:** Voter verification via EM-18 RFID reader on UART.
+- 🛑 **Anti-Double Voting Guard:** Checks EEPROM status flags to prevent duplicate votes.
+- 🔐 **Password Verification:** 4-digit voter PIN authentication before ballot access.
+- 🗳️ **Multi-Party Ballot:** Supports selection across up to 8 registered parties/candidates.
+- ✅ **Vote Confirmation:** Confirm candidate selection before recording the vote in EEPROM.
+- 🔑 **PIN Management:** Change voter PIN after authentication.
+
+### ⚙️ Embedded Systems Integration
+
+- 📡 **UART Dual-Port Operations:** UART1 for RFID card scanning; UART0 for event logging and debugging.
+- 💾 **I²C Serial EEPROM Interface:** AT24C256 communication for non-volatile record storage.
+- ⏱️ **RTC Time Management:** Real-time clock for election start and stop scheduling.
+
+---
+
+## 🚦 System Security & State Logic
+
+| Voter Authentication State | System Action & Response |
+| :--- | :--- |
+| RFID Card Scanned | Read card ID via UART1 |
+| Card Found in EEPROM | Check Active Flag |
+| Active Flag = 0x00 | Display "VOTER INACTIVE" and reject |
+| Active Flag = 0x01 | Check voting status |
+| Voted Flag = 0x01 | Display "ALREADY VOTED" and reject |
+| Voted Flag = 0x00 | Prompt for 4-digit voter PIN |
+| PIN Correct | Grant ballot access, record vote, and update status |
+
+---
+
+## 🔌 Hardware Requirements
+
+| No. | Component | Model / Specification | Purpose |
+| :-: | :--- | :--- | :--- |
+| 1 | Microcontroller | NXP LPC2148 (ARM7TDMI-S, 60 MHz) | Core processing and peripheral control |
+| 2 | RFID Reader | EM-18 RFID Module (9600 Baud, UART) | Officer and voter RFID scanning |
+| 3 | External Memory | AT24C256 Serial I²C EEPROM | Voter records and vote counts |
+| 4 | LCD | 20x4 Character LCD | Menus, status messages, and results |
+| 5 | Keypad | 4x4 Matrix Keypad | Password entry and candidate selection |
+| 6 | Real-Time Clock | LPC2148 On-Chip RTC / External DS1307 | Election timing and start/stop control |
+| 7 | Serial Interface | USB-to-UART Bridge (UART0) | System logging and debugging |
+
+---
+
+## 💻 Software Requirements
+
+| No. | Software / Tool | Purpose |
+| :-: | :--- | :--- |
+| 1 | Keil µVision 4 / 5 | Embedded C development |
+| 2 | Keil ARM C Compiler | Program compilation |
+| 3 | Proteus VSM | Circuit simulation and verification |
+| 4 | Flash Magic | Microcontroller programming and ISP flashing |
+| 5 | Embedded C | Application development |
+| 6 | UART | Serial communication |
+| 7 | I2C | EEPROM communication |
+
+---
+
+## 📍 Pin Configuration
+
+### 🔴 GPIO & Communication Peripherals
+
+| Peripheral | LPC2148 Pin | Function / Target Line |
+| :--- | :--- | :--- |
+| UART1 (RFID) | P0.9 / RxD1 | Connected to EM-18 TX pin |
+| UART0 (Logging) | P0.0 / TxD0 | Serial terminal output (9600 baud) |
+| I²C0 (EEPROM) | P0.2 / SCL0 | Serial Clock for AT24C256 |
+| I²C0 (EEPROM) | P0.3 / SDA0 | Serial Data for AT24C256 |
+
+### 📺 LCD Configuration
+
+| Peripheral | LPC2148 Pin | Function |
+| :--- | :--- | :--- |
+| 20x4 LCD | P0.8 – P0.15 | LCD 8-bit Data Bus (D0–D7) |
+| LCD | P0.16 | Register Select (RS) |
+| LCD | P0.17 | Enable (EN) |
+
+### ⌨️ Keypad Configuration
+
+| Peripheral | LPC2148 Pin | Function |
+| :--- | :--- | :--- |
+| 4x4 Keypad | P1.16 – P1.19 | Keypad Row Outputs (Row 0 – Row 3) |
+| 4x4 Keypad | P1.20 – P1.23 | Keypad Column Inputs (Column 0 – Column 3) |
+
+---
+
+## 📁 Project Structure
 
 ```text
 SecureBallot-System/
 │
-├── inc/
-│   ├── types.h
-│   ├── defines.h
-│   ├── uart1.h
-│   ├── uart0.h
-│   ├── i2c.h
-│   ├── i2c_eeprom.h
-│   ├── lcd.h
-│   ├── kpm.h
-│   ├── password.h
-│   └── data_location_defines.h
+├── inc/                          ← Header files & driver APIs
+│   ├── types.h                   ← Custom data type definitions (u8, u16, u32)
+│   ├── defines.h                 ← Bitwise manipulation macros
+│   ├── uart1.h                   ← RFID UART1 communication interface
+│   ├── uart0.h                   ← Logging & debugging UART0 interface
+│   ├── i2c.h                     ← I2C protocol driver API
+│   ├── i2c_eeprom.h              ← AT24C256 EEPROM read/write routines
+│   ├── lcd.h                     ← 20x4 LCD display driver API
+│   ├── kpm.h                     ← 4x4 Matrix keypad scanner API
+│   ├── password.h                ← Password entry and verification API
+│   └── data_location_defines.h   ← EEPROM address definitions
 │
-├── src/
-│   ├── uart1.c
-│   ├── uart0.c
-│   ├── i2c.c
-│   ├── i2c_eeprom.c
-│   ├── lcd.c
-│   ├── kpm.c
-│   └── password.c
+├── src/                          ← Peripheral driver implementations
+│   ├── uart1.c                   ← RFID packet reception routines
+│   ├── uart0.c                   ← Serial log transmitter
+│   ├── i2c.c                     ← I2C bus start/stop/ack primitives
+│   ├── i2c_eeprom.c              ← EEPROM read/write routines
+│   ├── lcd.c                     ← LCD control routines
+│   ├── kpm.c                     ← Keypad scan and debounce logic
+│   └── password.c                ← PIN handling and verification
 │
-├── apps/
-│   ├── Officer_interface.c
-│   ├── Voter_interface.c
-│   └── main.c
+├── apps/                         ← User & Administrative Interfaces
+│   ├── Officer_interface.c       ← Administrative menu and election management
+│   ├── Voter_interface.c         ← Voter verification and voting interface
+│   └── main.c                    ← System initialization and main event loop
 │
-├── images/
-│   ├── hardware-setup.jpg
-│   └── proteus-simulation.png
-│
-└── Makefile / .uvproj
+└── Makefile / .uvproj            ← Keil µVision Build Configuration
 ```
 
-### Folder Description
+### 📂 Folder Description
 
-- **inc/** – Contains header files, custom data types, macros, and peripheral driver APIs.
+- **inc/** – Contains header files, data types, macros, and driver APIs.
 - **src/** – Contains peripheral driver implementations.
 - **apps/** – Contains officer interface, voter interface, and main application.
-- **images/** – Contains hardware setup photographs and Proteus simulation screenshots.
+- **Makefile / .uvproj** – Contains build and project configuration.
 
 ---
 
 ## 🧭 System Workflow
 
 ### 👮 Officer Workflow
-
-The officer is authenticated using an RFID card and password. After successful authentication, the officer can access administrative functions.
 
 ```text
 Officer RFID Card
@@ -87,16 +221,11 @@ Officer Menu
 
 ### 🗳️ Voter Workflow
 
-The voter scans an RFID card to verify their identity. After successful authentication, the voter can cast their vote.
-
 ```text
 Voter RFID Card
        |
        v
-Receive RFID Data (UART1)
-       |
-       v
-Identify Voter
+Receive and Identify Card
        |
        v
 Find Voter Record in EEPROM
@@ -120,7 +249,7 @@ Select Party / Candidate
 Confirm Vote
        |
        v
-Increment Vote Count in EEPROM
+Increment Party Count in EEPROM
        |
        v
 Mark Voter as Already Voted
@@ -128,102 +257,49 @@ Mark Voter as Already Voted
 
 ---
 
-## 💻 Software and Hardware Requirements
-
-| Component | Description |
-|:---|:---|
-| Microcontroller | NXP LPC2148 |
-| Processor | ARM7TDMI-S |
-| Clock Frequency | 60 MHz |
-| Programming Language | Embedded C |
-| IDE | Keil µVision 4 / 5 |
-| Compiler | Keil ARM C Compiler |
-| Simulation Tool | Proteus VSM |
-| Flashing Tool | Flash Magic |
-| RFID Communication | UART1 |
-| Debugging Communication | UART0 |
-| External Memory | AT24C256 EEPROM |
-| Display | 20x4 LCD |
-| Input Device | 4x4 Matrix Keypad |
-| Communication Protocols | UART and I2C |
-
----
-
-## ⚙️ Main Features
-
-- RFID-based voter identification.
-- Password-based officer authentication.
-- Password-based voter authentication.
-- Voter registration and management.
-- Prevention of duplicate voting.
-- Voter activation and deactivation.
-- Election time management.
-- Vote count storage in external EEPROM.
-- Election result display.
-- Election reset functionality.
-- Password change functionality.
-
----
-
 ## 🧪 Suggested Test Cases
 
-1. **Officer Authentication:** Verify officer access using valid and invalid RFID cards and passwords.
-2. **Duplicate Voting Prevention:** Cast a vote using a registered RFID card and scan the same card again to verify that duplicate voting is prevented.
-3. **Voter Deactivation:** Deactivate a voter through the officer menu and verify that the deactivated voter cannot participate in the election.
-4. **Incorrect Password:** Enter an incorrect PIN during officer or voter authentication and verify that access is denied.
-5. **Result Verification:** Cast votes for different candidates and verify that the displayed results match the stored vote counts.
-6. **Tie Detection:** Cast equal votes for two candidates and check whether the system identifies the tie correctly.
-7. **Power Cycle Persistence:** Restart the system and verify whether voter records, voting status, and vote counts are retained in EEPROM.
-
----
-
-## 📷 System Screenshots and Hardware Setup
-
-### Hardware Setup
-
-![SecureBallot Hardware Setup](images/hardware-setup.jpg)
-
-### Proteus Simulation
-
-![SecureBallot Proteus Simulation](images/proteus-simulation.png)
+- ✔️ **Officer Access:** Test authentication with valid and invalid Officer RFID cards and passwords.
+- ✔️ **Voter Duplicate Guard:** Cast a vote for a registered voter and scan the same RFID card again.
+- ✔️ **Voter Removal:** Deactivate a voter through the Officer menu and attempt to vote with that card.
+- ✔️ **Incorrect Credentials:** Enter incorrect PINs during voter/officer authentication.
+- ✔️ **Tally & Tie Detection:** Cast equal votes for two candidates and inspect the tie detection output.
+- ✔️ **Power Cycle Persistence:** Restart the system and verify that vote counts and voter status are retained in EEPROM.
 
 ---
 
 ## 🔮 Future Improvements
 
-- **Cryptographic PIN Storage:** Store hashed voter PINs instead of plaintext passwords.
-- **Audit Trail:** Maintain election activity logs with RTC timestamps.
-- **Power Loss Protection:** Implement reliable EEPROM write mechanisms to reduce data corruption.
-- **Wireless Dashboard:** Integrate an ESP32 module to monitor election status remotely.
+- 🔐 **Cryptographic PIN Storage:** Hash voter PINs in EEPROM rather than storing plaintext values.
+- 🧾 **Audit Trail:** Log voter events with RTC timestamps.
+- 🔋 **Power Loss Resilience:** Implement reliable EEPROM write mechanisms to prevent data corruption.
+- 🌐 **Wireless Dashboard:** Integrate an ESP32 bridge over UART to monitor election status remotely.
 
 ---
 
 ## 🎓 Learning Outcomes
 
-- Gained practical knowledge of ARM7 LPC2148 microcontroller programming.
-- Learned UART and I2C communication protocols.
-- Understood external EEPROM read and write operations.
-- Developed interrupt-driven RFID data reception.
-- Learned LCD and keypad interfacing.
-- Implemented password-based authentication.
-- Gained experience in modular Embedded C programming.
-- Improved hardware interfacing, debugging, and system integration skills.
+- 🛠️ ARM7 LPC2148 hardware peripheral configuration (UART, I²C, RTC, GPIO).
+- 💾 Low-level I²C protocol handling for external serial EEPROM read/write routines.
+- 📊 Multi-role state machine design for secure embedded applications.
+- 📡 Serial interrupt-driven data acquisition via RFID readers.
+- 🖥️ Modular Embedded C system development and debugging.
+- 🔧 Hardware interfacing and system integration.
 
 ---
 
-## 👩‍💻 Technologies Used
+## 👩‍💻 Author
 
-**Embedded C** | **ARM7 LPC2148** | **UART** | **I2C** | **RFID** | **EEPROM** | **LCD** | **Keypad** | **Keil µVision** | **Proteus** | **Flash Magic**
+**Varsha Kalyadapuu**
 
----
+- Embedded Systems | ARM7 | Embedded C | Microcontroller Interfacing
 
-## 📌 Project Information
+### 🗳️ SecureBallot
 
-| Details | Information |
-|:---|:---|
-| Project Name | Secure Ballot |
-| Project Title | RFID-Based Secure Electronic Voting System |
-| Microcontroller | NXP LPC2148 ARM7 |
-| Programming Language | Embedded C |
-| Communication Protocols | UART and I2C |
-| External Memory | AT24C256 EEPROM |
+**SecureBallot: RFID-Based Secure Electronic Voting System**
+
+*Developed using Embedded C and ARM7 LPC2148*
+
+Built with ❤️ on ARM7 | LPC2148 | Embedded C
+
+</div>
