@@ -32,7 +32,6 @@ Built using the NXP LPC2148 ARM7TDMI-S microcontroller, the system integrates RF
 
 The system provides separate interfaces for Election Officers and Voters, supporting voter registration, authentication, election management, duplicate voting prevention, and vote counting.
 
-
 ---
 
 ## ✨ Key Features
@@ -120,7 +119,19 @@ The system provides separate interfaces for Election Officers and Voters, suppor
 
 ## 🧭 System Workflow
 
+### 📊 Complete System Architecture & Workflow Diagram
+
+The following diagram illustrates the complete SecureBallot system architecture, peripheral connections, EEPROM data storage, key features, Officer Administrative Workflow, and Voter Polling Workflow.
+
+<div align="center">
+
+<img src="images/secureballot-system-workflow.webp" alt="SecureBallot System Architecture and Complete Workflow Diagram" width="100%" />
+
+</div>
+
 ### 👮 Officer Workflow
+
+The officer scans the RFID card and enters the four-digit password. After successful authentication, the officer can access the administrative menu to manage voters, configure election timing, view results, reset elections, and change the officer password.
 
 ```text
 Officer RFID Card
@@ -145,6 +156,8 @@ Officer Menu
 ```
 
 ### 🗳️ Voter Workflow
+
+The voter scans the RFID card for identification. The system checks the voter record, active status, and previous voting status in EEPROM. After successful PIN verification, the voter can select and confirm a party or candidate. The vote count and voting status are then updated in EEPROM.
 
 ```text
 Voter RFID Card
@@ -218,7 +231,8 @@ SecureBallot-System/
 │
 ├── images/
 │   ├── hardware-setup.jpg
-│   └── proteus-simulation.png
+│   ├── proteus-simulation.png
+│   └── secureballot-system-workflow.webp
 │
 └── Makefile / .uvproj
 ```
@@ -228,7 +242,7 @@ SecureBallot-System/
 - **inc/** – Contains header files, data types, macros, and driver APIs.
 - **src/** – Contains peripheral driver implementations.
 - **apps/** – Contains officer interface, voter interface, and main application.
-- **images/** – Contains hardware setup and simulation images.
+- **images/** – Contains hardware setup, simulation, and system workflow images.
 
 ---
 
@@ -274,6 +288,7 @@ SecureBallot-System/
 
 ---
 
+<div align="center">
 
 ### 🗳️ SecureBallot
 
